@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import OfficeCards from '../components/OfficeCards.astro';
+import Faq from '../components/Faq.astro';
 import { offices } from '../data/site';
 
 const care = [
@@ -15,6 +16,14 @@ const stats = [
   { value: '20+', label: 'Years Experience' },
   { value: '13', label: 'Team Members' },
   { value: '550+', label: 'Google Reviews' },
+];
+// Questions and answers carried over from the current site's homepage.
+const faqs = [
+  { q: 'What Services Do You Offer At Your Dental Practice?', a: '<p>We provide a wide range of dental services including dental cleanings and check-ups, X-rays and imaging, oral examinations, tooth fillings, extractions, dental implants, crowns and bridges, dentures, root canal therapy, gum disease treatment, teeth whitening, veneers, Invisalign, orthodontic evaluations, pediatric dental exams, and more.</p>' },
+  { q: 'Do You Accept Dental Insurance?', a: '<p>Yes, we accept most dental insurance plans. However, please note that we do not accept Medicaid, Medicare, or HMO plans.</p>' },
+  { q: 'What Should I Expect During My First Visit?', a: '<p>During your first visit, you’ll undergo an oral examination and consultation where we’ll assess your dental health, discuss any concerns, and recommend necessary treatments. We’ll also take X-rays if needed to get a comprehensive view of your dental condition.</p>' },
+  { q: 'How Often Should I Schedule Dental Cleanings?', a: '<p>It is generally recommended to schedule dental cleanings every six months. However, individuals with specific dental issues may need to visit more frequently as advised by our dental professionals.</p>' },
+  { q: 'What Options Are Available For Sedation During Dental Procedures?', a: '<p>We offer Nitrous Oxide (laughing gas) sedation to help patients feel relaxed and comfortable during their dental procedures. Please discuss your preferences with us before your appointment.</p>' },
 ];
 ---
 <Base title="Family Dentist In Tucson | Stratman Family Dentistry" description="Family dental care and dental implants at Stratman Family Dentistry in Tucson. Find our Oracle and Wilmot offices and call to plan your visit." path="/" preloadImage="/assets/tucson-saguaro-mountains.webp" home>
@@ -62,6 +71,15 @@ const stats = [
       {stats.map(s => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
     </dl>
   </section>
+
+  <section class="page-section wrap" aria-labelledby="welcome-copy-title">
+    <div class="narrow" data-fade-in>
+      <h2 id="welcome-copy-title" class="section-head">Welcome To Stratman Family Dentistry</h2>
+      <div class="prose"><p>Welcome to Stratman Family Dentistry, where we are dedicated to providing prompt, personalized care you can count on. Led by <a href="/team-members/dr-matthew-stratman/">Dr. Matthew Stratman</a> and <a href="/team-members/dr-saghar-kadir/">Dr. Saghar Kadir</a>, our practice is committed to honest dentistry that puts your health first. Whether you’re seeking routine dental cleanings or advanced solutions like dental implants, we offer a comprehensive range of services tailored to meet your needs. Our focus on advanced, pain-free dentistry ensures that every visit is a comfortable experience. If you’re looking for reliable dental care in Tucson, don’t hesitate to reach out to us. We look forward to welcoming you into our family!</p></div>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
 
   <section id="visit" class="visit-section" aria-labelledby="visit-title">
     <div class="wrap"><div class="visit-heading"><h2 id="visit-title">Your Tucson Dental Home.</h2><p>Choose your office and give us a call to plan your visit.<br class="desktop-break" /> Our team can help with appointments and questions.</p></div>

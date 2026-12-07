@@ -20,6 +20,8 @@ const drop = /what patients say|office location|we can.t wait to hear/i;
 // The trailing contact block repeats the office card above, so it stops at that heading.
 const fixed = page ? page.html.replace('located on East Grant Road', 'located on North Wilmot Road').split('<h3><a href="/locations/')[0] : '';
 const parts = page ? sections(fixed).filter(s => !drop.test(s.heading)) : [];
+// The source showed the Wilmot directions on both pages; they are kept for Wilmot only.
+const directions = office.id === 'wilmot' && page ? (page.html.match(/<p>Our Eastside office is conveniently located[^]*?<\/p>/) || [''])[0] : '';
 const [intro, ...rest] = parts;
 const title = `${office.area} Dental Office`;
 ---
@@ -44,6 +46,8 @@ const title = `${office.area} Dental Office`;
 
   {intro && <section class="page-section wrap"><div class="narrow prose" data-fade-in set:html={renderBody(intro.html)} /></section>}
   {rest.map(part => <section class="page-section wrap"><div class="narrow prose" data-fade-in set:html={renderBody(part.html)} /></section>)}
+
+  {directions && <section class="page-section wrap"><div class="narrow prose" data-fade-in><h2>Office Location &amp; Directions</h2><Fragment set:html={directions} /></div></section>}
 
   <section class="page-section wrap" aria-labelledby="more-links-title">
     <div class="related"><h2 id="more-links-title">Before Your Visit</h2><ul class="related-links">
