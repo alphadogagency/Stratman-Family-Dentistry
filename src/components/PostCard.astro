@@ -1,0 +1,12 @@
+---
+import { formatDate, type Post } from '../lib/content';
+interface Props { post: Post; level?: 'h2' | 'h3' }
+const { post, level = 'h2' } = Astro.props;
+const H = level;
+---
+<li class="post-card">
+  {post.image && <a class="post-thumb" href={`/${post.slug}/`} tabindex="-1" aria-hidden="true"><img src={post.image.src} alt="" width={post.image.width} height={post.image.height} loading="lazy" decoding="async" /></a>}
+  <div class="post-card-meta">{post.date && <time datetime={post.date}>{formatDate(post.date)}</time>}</div>
+  <H><a href={`/${post.slug}/`}>{post.title}</a></H>
+  <p>{post.excerpt}</p>
+</li>

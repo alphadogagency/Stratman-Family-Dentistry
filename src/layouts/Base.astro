@@ -1,0 +1,223 @@
+---
+import Arrow from '../components/Arrow.astro';
+import '../styles/global.css';
+import '../styles/pages.css';
+import { site, offices, nav, serviceGroups } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  path: string;
+  image?: string;
+  preloadImage?: string;
+  home?: boolean;
+  article?: { published?: string; modified?: string };
+  schema?: Record<string, unknown>[];
+}
+const { title, description, path, image, preloadImage, home = false, article, schema = [] } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL(image ?? '/assets/tucson-saguaro-mountains.webp', site.url).href;
+const visitHref = home ? '#visit' : '/contact/#offices';
+const isCurrent = (p: string) => p === path;
+
+const dentistSchema = offices.map(o => ({
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  '@id': `${site.url}${o.path}#dentist`,
+  name: o.fullName,
+  url: `${site.url}${o.path}`,
+  image: `${site.url}/assets/stratman-logo.webp`,
+  telephone: o.tel,
+  email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: o.address, addressLocality: o.city, addressRegion: o.region, postalCode: o.postalCode, addressCountry: 'US' },
+  geo: { '@type': 'GeoCoordinates', latitude: o.geo.lat, longitude: o.geo.lng },
+  openingHoursSpecification: o.hours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schema, opens: h.opens, closes: h.closes })),
+  hasMap: o.map,
+  sameAs: [site.facebook],
+}));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f5f1e8" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    {article?.published && <meta property="article:published_time" content={article.published} />}
+    <link rel="icon" href="/assets/stratman-logo.webp" type="image/webp" />
+    <link rel="preload" href="/fonts/manrope-500.ttf" as="font" type="font/ttf" crossorigin />
+    {preloadImage && <link rel="preload" href={preloadImage} as="image" />}
+    {[...dentistSchema, ...schema].map(item => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip To Content</a>
+    <header class="site-header">
+      <div class="header-inner wrap">
+        <a class="brand" href="/" aria-label="Stratman Family Dentistry home"><img src="/assets/stratman-logo.webp" alt="Stratman Family Dentistry" width="470" height="221" /></a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          {nav.map((item, index) => 'path' in item
+            ? <a href={item.path} aria-current={isCurrent(item.path) ? 'page' : undefined}>{item.title}</a>
+            : <div class:list={['nav-item', { 'nav-item-mega': 'mega' in item }]}>
+                <button type="button" class="nav-trigger" aria-expanded="false" aria-controls={`nav-panel-${index}`}>{item.title}<svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4.5 6 8.5l4-4" /></svg></button>
+                {'mega' in item
+                  ? <div class="nav-panel nav-mega" id={`nav-panel-${index}`}>
+                      <div class="nav-mega-grid">
+                        {serviceGroups.map(group => <div class="nav-mega-group"><a class="nav-mega-title" href={group.path}>{group.title}</a><ul>{group.items.map(link => <li><a href={link.path} aria-current={isCurrent(link.path) ? 'page' : undefined}>{link.title}</a></li>)}</ul></div>)}
+                      </div>
+                      <a class="nav-mega-all" href="/services/">All Dental Services <Arrow /></a>
+                    </div>
+                  : <div class="nav-panel" id={`nav-panel-${index}`}><ul>{item.links.map(link => <li><a href={link.path} aria-current={isCurrent(link.path) ? 'page' : undefined} {...('external' in link ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{link.title}{'external' in link && <span class="sr-only"> (opens in a new tab)</span>}</a></li>)}</ul></div>}
+              </div>)}
+        </nav>
+        <a class="button header-action" href={visitHref}>Plan Your Visit</a>
+        <details class="mobile-menu">
+          <summary aria-label="Toggle navigation"><span>Menu</span><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg></summary>
+          <nav aria-label="Mobile navigation">
+            {nav.map(item => 'path' in item
+              ? <a href={item.path}>{item.title}</a>
+              : <details class="mobile-group">
+                  <summary>{item.title}<span class="plus" aria-hidden="true"></span></summary>
+                  {'mega' in item
+                    ? <div class="mobile-links"><a href="/services/">All Dental Services</a>{serviceGroups.map(group => <><a class="mobile-links-title" href={group.path}>{group.title}</a>{group.items.map(link => <a href={link.path}>{link.title}</a>)}</>)}</div>
+                    : <div class="mobile-links">{item.links.map(link => <a href={link.path} {...('external' in link ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{link.title}</a>)}</div>}
+                </details>)}
+            <a href="/contact/">Contact</a>
+            <a class="mobile-menu-action" href={visitHref}>Plan Your Visit</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main wrap">
+        <div class="footer-about">
+          <a class="footer-brand" href="/" aria-label="Stratman Family Dentistry home"><img src="/assets/stratman-logo.webp" alt="Stratman Family Dentistry" width="470" height="221" loading="lazy" /></a>
+          <p>Family Dental Care In Tucson.</p>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+        {offices.map(office => <div class="footer-office">
+          <h2><a href={office.path}>{office.name} <span>{office.area}</span></a></h2>
+          <address>{office.address}<br />{office.city}, {office.region} {office.postalCode}</address>
+          <a class="footer-phone" href={`tel:${office.tel}`} aria-label={`Call ${office.name} at ${office.phone}`}>{office.phone}</a>
+          <dl>{office.hours.map(h => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}</dl>
+        </div>)}
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="/about/">About</a>
+          <a href="/about/meet-our-team/">Meet Our Team</a>
+          <a href="/services/">Dental Services</a>
+          <a href="/services/tucson-dental-implants/">Dental Implants</a>
+          <a href="/patient-forms/">Patient Forms</a>
+          <a href="/financing/">Financing</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+          <a href={site.payUrl} target="_blank" rel="noopener noreferrer">Pay Now<span class="sr-only"> (opens in a new tab)</span></a>
+        </nav>
+      </div>
+      <div class="footer-bottom wrap">
+        <small>© {new Date().getFullYear()} Stratman Family Dentistry</small>
+        <span class="footer-credit">Dental Marketing by <a href="https://alphadogdentalmarketing.com">Alpha Dog Dental</a></span>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/accessibility/">Accessibility</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="#main">Back To Top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+    <a class="mobile-visit" href={visitHref}>Choose Your Office <Arrow /></a>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+      menu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
+      document.addEventListener('click', event => { if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false; });
+
+      // Desktop dropdowns: click or hover opens, Escape/outside/focus-leave closes.
+      const items = [...document.querySelectorAll<HTMLElement>('.nav-item')];
+      const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const setOpen = (item: HTMLElement, open: boolean) => {
+        item.classList.toggle('is-open', open);
+        item.querySelector('.nav-trigger')?.setAttribute('aria-expanded', String(open));
+      };
+      const closeAll = (except?: HTMLElement) => items.forEach(item => { if (item !== except) setOpen(item, false); });
+      items.forEach(item => {
+        const trigger = item.querySelector<HTMLButtonElement>('.nav-trigger');
+        let timer: number | undefined;
+        trigger?.addEventListener('click', () => { const open = !item.classList.contains('is-open'); closeAll(item); setOpen(item, open); });
+        item.addEventListener('mouseenter', () => { if (!hoverable.matches) return; window.clearTimeout(timer); closeAll(item); setOpen(item, true); });
+        item.addEventListener('mouseleave', () => { if (!hoverable.matches) return; timer = window.setTimeout(() => setOpen(item, false), 160); });
+        item.addEventListener('focusout', event => { if (!(event.relatedTarget instanceof Node) || !item.contains(event.relatedTarget)) setOpen(item, false); });
+      });
+      document.addEventListener('click', event => { if (event.target instanceof Node && !items.some(item => item.contains(event.target as Node))) closeAll(); });
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const open = items.find(item => item.classList.contains('is-open'));
+        if (open) { setOpen(open, false); open.querySelector<HTMLButtonElement>('.nav-trigger')?.focus(); }
+        if (menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+      });
+
+      // Default markup is visible. Prepare offscreen groups only after observation
+      // is available; initialization failures restore the complete visible page.
+      const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const fadeGroups = [...document.querySelectorAll<HTMLElement>('[data-fade-in]')];
+      if ('IntersectionObserver' in window && !motionPreference.matches) {
+        let observer: IntersectionObserver | undefined;
+        const pending = new Set<HTMLElement>();
+        const showImmediately = (group: HTMLElement) => {
+          observer?.unobserve(group);
+          pending.delete(group);
+          group.classList.remove('fade-pending', 'fade-enter');
+        };
+        const showAnchor = () => {
+          let target: HTMLElement | null;
+          try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); }
+          catch { return; }
+          if (target && target.id !== 'main') fadeGroups.forEach(group => {
+            if (target.contains(group) || group.contains(target)) showImmediately(group);
+          });
+        };
+        try {
+          observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              const group = entry.target as HTMLElement;
+              if (!entry.isIntersecting || !pending.has(group)) return;
+              showImmediately(group);
+              if (!motionPreference.matches && !group.contains(document.activeElement)) {
+                group.classList.add('fade-enter');
+              }
+            });
+          }, { threshold: 0, rootMargin: `0px 0px -${window.innerWidth <= 700 ? 96 : 64}px 0px` });
+          fadeGroups.forEach(group => {
+            group.addEventListener('animationend', () => group.classList.remove('fade-enter'));
+            group.addEventListener('focusin', () => showImmediately(group));
+            // Do not replay entrances on content already visible at startup.
+            if (group.getBoundingClientRect().top >= window.innerHeight) {
+              observer?.observe(group);
+              pending.add(group);
+              group.classList.add('fade-pending');
+            }
+          });
+          showAnchor();
+          window.addEventListener('hashchange', showAnchor);
+          motionPreference.addEventListener('change', event => {
+            if (event.matches) {
+              observer?.disconnect();
+              fadeGroups.forEach(showImmediately);
+            }
+          });
+        } catch {
+          observer?.disconnect();
+          fadeGroups.forEach(showImmediately);
+        }
+      }
+    </script>
+  </body>
+</html>

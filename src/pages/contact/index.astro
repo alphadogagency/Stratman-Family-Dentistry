@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import OfficeCards from '../../components/OfficeCards.astro';
+import Faq from '../../components/Faq.astro';
+import { offices, site } from '../../data/site';
+
+const hoursText = offices.map(o => `<strong>${o.name} (${o.area}):</strong> ${o.hours.map(h => `${h.days}, ${h.time}`).join('; ')}`).join('<br />');
+const faqs = [
+  { q: 'What Are Your Office Hours?', a: `<p>${hoursText}</p><p>We are closed on Saturdays and Sundays.</p>` },
+  { q: 'How Can I Schedule An Appointment?', a: '<p>You can schedule an appointment by calling us at North Tucson: <a href="{{tel:oracle}}">{{phone:oracle}}</a> or East Tucson: <a href="{{tel:wilmot}}">{{phone:wilmot}}</a>.</p>' },
+  { q: 'Do You Have Locations In Tucson?', a: '<p>Yes, we have two locations in Tucson: <a href="/locations/north-tucson-dental-office/">North Tucson</a> and <a href="/locations/east-tucson-dental-office/">East Tucson</a>.</p>' },
+  { q: 'What Should I Bring To My First Appointment?', a: '<p>Please bring a valid ID, any dental insurance information, and a list of medications you are currently taking. If you have previous dental records, feel free to bring those as well. You can also complete your <a href="/patient-forms/">patient forms</a> before you arrive.</p>' },
+  { q: 'How Do I Contact You For Emergencies?', a: '<p>For dental emergencies, please call us directly at North Tucson: <a href="{{tel:oracle}}">{{phone:oracle}}</a> or East Tucson: <a href="{{tel:wilmot}}">{{phone:wilmot}}</a> during office hours. If it is after hours, please follow the instructions provided on our voicemail for urgent care options.</p>' },
+];
+---
+<Base title="Contact Our Tucson Dental Offices | Stratman Family Dentistry" description="Contact Stratman Family Dentistry in Tucson. Call our Oracle or Wilmot office, get directions and find office hours." path="/contact/">
+  <PageHero title="Contact Us" crumbs={[{ title: 'Contact' }]} lede="We’re dedicated to your oral health and can’t wait to assist you with any questions, concerns, or appointment requests you may have. Call the office closest to you, or email our team." >
+    <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>
+  </PageHero>
+  <section id="offices" class="page-section wrap" aria-labelledby="offices-title" style="scroll-margin-top:calc(var(--header-height) + 16px)">
+    <div class="section-head"><p class="section-eyebrow">Locations</p><h2 id="offices-title">We Can’t Wait To Hear From You</h2></div>
+    <OfficeCards />
+  </section>
+  <section class="page-section wrap" aria-label="Office maps">
+    <div class="office-grid">
+      {offices.map(o => <div class="map-frame"><iframe src={o.embed} title={`Map of our ${o.name} office, ${o.address}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>)}
+    </div>
+  </section>
+  <Faq items={faqs} />
+</Base>

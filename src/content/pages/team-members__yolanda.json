@@ -1,0 +1,19 @@
+{
+ "name": "team-members__yolanda",
+ "slug": "yolanda",
+ "path": "/team-members/yolanda/",
+ "h1": "Yolanda",
+ "role": "Dental Assistant",
+ "metaTitle": "Yolanda - Stratman Family Dentistry",
+ "metaDescription": "Bio coming soon.",
+ "image": {
+  "src": "/wp-content/uploads/2025/06/Yolanda-assistant.jpg",
+  "alt": "Yolanda"
+ },
+ "html": "<h2>Bio</h2>\n<p>Bio coming soon.</p>",
+ "faqs": [],
+ "images": [
+  "/wp-content/uploads/2025/06/Yolanda-assistant.jpg"
+ ],
+ "origin": "internet-archive"
+}

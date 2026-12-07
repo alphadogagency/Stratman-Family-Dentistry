@@ -1,0 +1,19 @@
+{
+ "name": "team-members__lisa",
+ "slug": "lisa",
+ "path": "/team-members/lisa/",
+ "h1": "Lisa",
+ "role": "Dental Assistant",
+ "metaTitle": "Lisa - Stratman Family Dentistry",
+ "metaDescription": "Bio coming soon.",
+ "image": {
+  "src": "/wp-content/uploads/2025/06/DSC05176.jpg",
+  "alt": "Lisa"
+ },
+ "html": "<h2>Bio</h2>\n<p>Bio coming soon.</p>",
+ "faqs": [],
+ "images": [
+  "/wp-content/uploads/2025/06/DSC05176.jpg"
+ ],
+ "origin": "internet-archive"
+}

@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaPanel from '../../components/CtaPanel.astro';
+import Faq from '../../components/Faq.astro';
+import Related from '../../components/Related.astro';
+import { pagesIn, renderBody, pageTitle, titleCase } from '../../lib/content';
+import { serviceGroups, offices } from '../../data/site';
+
+export function getStaticPaths() {
+  return pagesIn('services').map(page => ({ params: { slug: page.slug }, props: { page } }));
+}
+const { page } = Astro.props;
+const group = serviceGroups.find(g => g.path === page.path) ?? serviceGroups.find(g => g.items.some(i => i.path === page.path));
+const isGroupPage = group?.path === page.path;
+const siblings = (group?.items ?? []).filter(i => i.path !== page.path);
+const related = isGroupPage ? siblings : [...(group && group.path !== '/services/' ? [{ title: group.title, path: group.path }] : []), ...siblings].slice(0, 9);
+const crumbs = [{ title: 'Dental Care', path: '/services/' }, ...(group && !isGroupPage && group.path !== '/services/' ? [{ title: group.title, path: group.path }] : []), { title: titleCase(page.h1.replace(/^Tucson\s+/i, '')) }];
+const faqs = page.faqs.map(f => ({ q: titleCase(f.q), a: f.a }));
+---
+<Base title={pageTitle(page, page.h1)} description={page.metaDescription} path={page.path} image={page.image?.src} preloadImage={page.image?.src}>
+  <PageHero title={titleCase(page.h1)} crumbs={crumbs} image={page.image ? { src: page.image.src, alt: '' } : undefined}>
+    <a class="button" href="/contact/#offices">Plan Your Visit <Arrow /></a>
+    {offices.map(o => <a class="text-link" href={`tel:${o.tel}`} aria-label={`Call ${o.name} at ${o.phone}`}>Call {o.name}</a>)}
+  </PageHero>
+  <div class="page-section wrap">
+    <div class="article">
+      <article class="prose" set:html={renderBody(page.html)} />
+      <aside class="article-aside" aria-label="Contact our offices">
+        <h2>Talk With Our Team</h2>
+        <p>Questions about {titleCase(page.h1.replace(/^Tucson\s+/i, '')).toLowerCase()}? Call the office closest to you.</p>
+        {offices.map(o => <a class="office-line" href={`tel:${o.tel}`} aria-label={`Call ${o.name} at ${o.phone}`}>{o.name} · {o.area}<strong>{o.phone}</strong></a>)}
+        <a class="office-line" href="/contact/">Contact And Directions</a>
+      </aside>
+    </div>
+  </div>
+  <Faq items={faqs} />
+  <Related title={isGroupPage ? `${group.title} Services` : 'Related Dental Care'} links={related} />
+  <CtaPanel />
+</Base>

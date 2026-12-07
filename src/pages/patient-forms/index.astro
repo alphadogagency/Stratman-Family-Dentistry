@@ -1,0 +1,11 @@
+---
+import ContentPage from '../../components/ContentPage.astro';
+import Arrow from '../../components/Arrow.astro';
+import { site } from '../../data/site';
+---
+<ContentPage name="patient-forms" description="Download new patient forms for Stratman Family Dentistry in Tucson and learn what to bring to your first dental visit.">
+  <div class="download">
+    <div><h2>New Patient Forms</h2><p>PDF · one packet for both our Oracle and Wilmot offices</p></div>
+    <a class="button" href={site.formsPdf} target="_blank" rel="noopener">Download Forms <Arrow /></a>
+  </div>
+</ContentPage>

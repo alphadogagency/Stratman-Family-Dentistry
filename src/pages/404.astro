@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaPanel from '../components/CtaPanel.astro';
+---
+<Base title="Page Not Found | Stratman Family Dentistry" description="This page could not be found. Visit the Stratman Family Dentistry homepage, browse our dental services or contact our Tucson offices." path="/404/">
+  <PageHero title="We Couldn’t Find That Page" lede="The page may have moved. These links will get you back on track.">
+    <a class="button" href="/">Back To Home <Arrow /></a>
+    <a class="text-link" href="/services/">Dental Services <Arrow /></a>
+    <a class="text-link" href="/contact/">Contact And Locations <Arrow /></a>
+  </PageHero>
+  <CtaPanel />
+</Base>

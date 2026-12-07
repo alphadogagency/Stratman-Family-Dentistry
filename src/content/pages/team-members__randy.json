@@ -1,0 +1,19 @@
+{
+ "name": "team-members__randy",
+ "slug": "randy",
+ "path": "/team-members/randy/",
+ "h1": "Randy",
+ "role": "Front Desk Administrator",
+ "metaTitle": "Randy - Stratman Family Dentistry",
+ "metaDescription": "Randy is a former hospitality professional who grew up in southern West Virginia and moved to Tucson in 1999. He enjoys spending time with his wife, watching",
+ "image": {
+  "src": "/wp-content/uploads/2025/05/randy.webp",
+  "alt": "Randy"
+ },
+ "html": "<h2>Bio</h2>\n<p>Randy is a former hospitality professional who grew up in southern West Virginia and moved to Tucson in 1999. He enjoys spending time with his wife, watching classic Western movies, and live music.</p>",
+ "faqs": [],
+ "images": [
+  "/wp-content/uploads/2025/05/randy.webp"
+ ],
+ "origin": "internet-archive"
+}

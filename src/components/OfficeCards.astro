@@ -1,0 +1,16 @@
+---
+import Arrow from './Arrow.astro';
+import { offices, site } from '../data/site';
+interface Props { level?: 'h2' | 'h3'; hours?: boolean; links?: boolean }
+const { level = 'h3', hours = true, links = true } = Astro.props;
+const H = level;
+---
+<div class="office-grid">
+  {offices.map(office => <article id={office.id} class="office-detail" aria-labelledby={`${office.id}-title`}>
+    <div class="office-name"><H id={`${office.id}-title`}>{office.name}</H><span>{office.area}</span></div>
+    <address>{office.address}<br />{office.city}, {office.region} {office.postalCode}</address>
+    <a class="office-phone" href={`tel:${office.tel}`} aria-label={`Call ${office.name} at ${office.phone}`}>{office.phone}</a>
+    {hours && <dl class="office-hours">{office.hours.map(h => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}</dl>}
+    <div class="office-actions"><a class="button" href={`tel:${office.tel}`}>Call {office.name} <Arrow /></a>{links && <a class="text-link" href={office.path}>Office Details <Arrow /></a>}<a class="text-link" href={office.map} target="_blank" rel="noopener noreferrer" aria-label={`Directions to ${office.name} on Google Maps (opens in a new tab)`}>Get Directions <Arrow /></a></div>
+  </article>)}
+</div>

@@ -1,0 +1,8 @@
+---
+import Arrow from './Arrow.astro';
+interface Props { title: string; links: { title: string; path: string }[]; id?: string }
+const { title, links, id = 'related-title' } = Astro.props;
+---
+{links.length > 0 && <section class="page-section wrap" aria-labelledby={id}>
+  <div class="related"><h2 id={id}>{title}</h2><ul class="related-links">{links.map(l => <li><a href={l.path}>{l.title}<Arrow /></a></li>)}</ul></div>
+</section>}

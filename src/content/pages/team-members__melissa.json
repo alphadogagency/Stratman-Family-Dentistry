@@ -1,0 +1,19 @@
+{
+ "name": "team-members__melissa",
+ "slug": "melissa",
+ "path": "/team-members/melissa/",
+ "h1": "Melissa",
+ "role": "Dental Assistant",
+ "metaTitle": "Melissa - Stratman Family Dentistry",
+ "metaDescription": "Bio coming soon.",
+ "image": {
+  "src": "/wp-content/uploads/2025/06/melissa-assistant.jpg",
+  "alt": "Melissa"
+ },
+ "html": "<h2>Bio</h2>\n<p>Bio coming soon.</p>",
+ "faqs": [],
+ "images": [
+  "/wp-content/uploads/2025/06/melissa-assistant.jpg"
+ ],
+ "origin": "internet-archive"
+}

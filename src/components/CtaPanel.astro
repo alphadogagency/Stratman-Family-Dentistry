@@ -1,0 +1,18 @@
+---
+import Arrow from './Arrow.astro';
+import { offices } from '../data/site';
+interface Props { title?: string; text?: string }
+const { title = 'Plan Your Visit.', text = 'Choose your office and give us a call. Our team can help with appointments and questions.' } = Astro.props;
+---
+<section class="cta-panel wrap" aria-labelledby="cta-title">
+  <div class="cta-inner" data-fade-in>
+    <div>
+      <h2 id="cta-title">{title}</h2>
+      <p>{text}</p>
+      <div class="cta-links"><a class="text-link" href="/contact/">Contact Us <Arrow /></a><a class="text-link" href="/patient-forms/">Patient Forms <Arrow /></a></div>
+    </div>
+    <div class="cta-offices">
+      {offices.map(o => <div class="cta-office"><h3>{o.name}</h3><p>{o.area} · {o.address}</p><a href={`tel:${o.tel}`} aria-label={`Call ${o.name} at ${o.phone}`}>{o.phone}</a></div>)}
+    </div>
+  </div>
+</section>

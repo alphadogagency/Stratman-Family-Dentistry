@@ -1,0 +1,11 @@
+---
+import { renderTokens } from '../lib/content';
+interface Props { items: { q: string; a: string }[]; title?: string }
+const { items, title = 'Frequently Asked Questions' } = Astro.props;
+---
+{items.length > 0 && <section class="page-section wrap" aria-labelledby="faq-title">
+  <div class="section-head" data-fade-in><h2 id="faq-title">{title}</h2></div>
+  <div class="faq-list">
+    {items.map(item => <details><summary><h3>{item.q}</h3><span class="plus" aria-hidden="true"></span></summary><div class="faq-answer"><div class="prose" set:html={renderTokens(item.a)} /></div></details>)}
+  </div>
+</section>}

@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaPanel from '../../components/CtaPanel.astro';
+import { serviceGroups, implantsPath } from '../../data/site';
+---
+<Base title="Dental Services In Tucson | Stratman Family Dentistry" description="Dental services at Stratman Family Dentistry in Tucson: family and general dentistry, dental implants, restorative and cosmetic care at our Oracle and Wilmot offices." path="/services/">
+  <PageHero title="Dental Services" crumbs={[{ title: 'Dental Care' }]} lede="Personalized treatments to fit your dental needs, from regular cleanings and exams to dental implants.">
+    <a class="button" href={implantsPath}>Dental Implants <Arrow /></a><a class="text-link" href="/contact/#offices">Plan Your Visit <Arrow /></a>
+  </PageHero>
+  <section class="page-section wrap" aria-label="All dental services">
+    <div class="link-columns">
+      {serviceGroups.map(group => <div class="link-group">
+        <h2>{group.path === '/services/' ? group.title : <a href={group.path}>{group.title}</a>}</h2>
+        <ul>{group.items.map(item => <li><a href={item.path}>{item.title}<Arrow /></a></li>)}</ul>
+      </div>)}
+    </div>
+  </section>
+  <CtaPanel />
+</Base>

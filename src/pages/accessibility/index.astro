@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { offices } from '../../data/site';
+---
+<Base title="Accessibility | Stratman Family Dentistry" description="Accessibility tips for browsing the Stratman Family Dentistry website, and how to reach our Tucson offices for assistance." path="/accessibility/">
+  <PageHero title="Accessibility" crumbs={[{ title: 'Accessibility' }]} />
+  <section class="page-section wrap">
+    <div class="prose">
+      <p>We work endlessly to broaden the content that is available on our website. The following list includes some tips to help improve your browsing experience and give you more access to the assistance you are looking for.</p>
+      <h2>Visual Assistance</h2>
+      <p>If you are having difficulty viewing web pages, the following tips can help.</p>
+      <ul>
+        <li>Use your computer to read web pages aloud</li>
+        <li>Use the keyboard to navigate screens</li>
+        <li>Increase text size</li>
+        <li>Magnify your screen</li>
+        <li>Change background and text colors</li>
+        <li>Make your mouse pointer more visible (Windows only)</li>
+      </ul>
+      <h2>Audio Assistance – Closed Captioning</h2>
+      <p>If you have trouble hearing or are deaf, closed captioning allows you to follow the video by displaying the words on the screen as they are spoken in the video. Even if you are in a loud room and cannot catch the full audio, closed captioning can help ensure you don’t miss any of the audio.</p>
+      <h2>Audio Assistance – Volume Controls</h2>
+      <p>All of your devices, including your phone, tablet and computer, should have volume controls. In addition, each video and audio service also has its own volume controls. Adjusting both of these controls can improve your experience.</p>
+      <h2>Keyboard And Mouse Alternatives</h2>
+      <p>If you are in need of an alternative to using the mouse or keyboard, try utilizing speech recognition software. These programs, such as Dragon Naturally Speaking, can assist you in navigating online through web pages and other services. This software uses voice controls to allow the user to navigate where they need to go online, taking the place of a mouse or keyboard.</p>
+      <h2>Additional Assistance</h2>
+      <p>If you need additional help after reading these tips, please feel free to call us for more assistance.</p>
+      <ul>{offices.map(o => <li>{o.area} ({o.name}): <a href={`tel:${o.tel}`}>{o.phone}</a></li>)}</ul>
+    </div>
+  </section>
+</Base>

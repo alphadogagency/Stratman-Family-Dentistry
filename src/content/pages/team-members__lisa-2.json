@@ -1,0 +1,19 @@
+{
+ "name": "team-members__lisa-2",
+ "slug": "lisa-2",
+ "path": "/team-members/lisa-2/",
+ "h1": "Lisa",
+ "role": "Dental Hygienist",
+ "metaTitle": "Lisa - Stratman Family Dentistry",
+ "metaDescription": "Bio coming soon.",
+ "image": {
+  "src": "/wp-content/uploads/2025/06/DSC05216.jpg",
+  "alt": "Lisa"
+ },
+ "html": "<h2>Bio</h2>\n<p>Bio coming soon.</p>",
+ "faqs": [],
+ "images": [
+  "/wp-content/uploads/2025/06/DSC05216.jpg"
+ ],
+ "origin": "internet-archive"
+}

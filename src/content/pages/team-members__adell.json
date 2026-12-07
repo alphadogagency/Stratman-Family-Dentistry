@@ -1,0 +1,19 @@
+{
+ "name": "team-members__adell",
+ "slug": "adell",
+ "path": "/team-members/adell/",
+ "h1": "Adell",
+ "role": "Front Desk Administrator",
+ "metaTitle": "Adell - Stratman Family Dentistry",
+ "metaDescription": "Bio coming soon.",
+ "image": {
+  "src": "/wp-content/uploads/2025/06/DSC05201.jpg",
+  "alt": "Adell"
+ },
+ "html": "<h2>Bio</h2>\n<p>Bio coming soon.</p>",
+ "faqs": [],
+ "images": [
+  "/wp-content/uploads/2025/06/DSC05201.jpg"
+ ],
+ "origin": "internet-archive"
+}

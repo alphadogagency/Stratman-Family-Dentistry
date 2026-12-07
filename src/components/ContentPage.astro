@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import CtaPanel from './CtaPanel.astro';
+import Faq from './Faq.astro';
+import { getPage, renderBody, pageTitle, titleCase } from '../lib/content';
+interface Props { name: string; title?: string; crumbs?: { title: string; path?: string }[]; cta?: boolean; description?: string }
+const { name, title, crumbs, cta = true, description } = Astro.props;
+const page = getPage(name);
+if (!page) throw new Error(`Missing migrated content for ${name}`);
+const heading = title ?? titleCase(page.h1);
+---
+<Base title={title ? `${title} | Stratman Family Dentistry` : pageTitle(page, page.h1)} description={description ?? page.metaDescription} path={page.path}>
+  <PageHero title={heading} crumbs={crumbs ?? [{ title: heading }]} />
+  <section class="page-section wrap" style="padding-top:8px">
+    <div class="prose" set:html={renderBody(page.html)} />
+    <slot />
+  </section>
+  <Faq items={page.faqs.map(f => ({ q: titleCase(f.q), a: f.a }))} />
+  {cta && <CtaPanel />}
+</Base>

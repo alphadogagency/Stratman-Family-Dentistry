@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PostCard from '../components/PostCard.astro';
+import CtaPanel from '../components/CtaPanel.astro';
+import { posts, renderTokens, formatDate } from '../lib/content';
+import { offices, site } from '../data/site';
+
+export function getStaticPaths() {
+  return posts.map(post => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const category = post.categories.find(c => c.slug !== 'uncategorized');
+const related = posts.filter(p => p.slug !== post.slug && category && p.categories.some(c => c.slug === category.slug)).slice(0, 3);
+const more = related.length === 3 ? related : [...related, ...posts.filter(p => p.slug !== post.slug && !related.includes(p))].slice(0, 3);
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  datePublished: post.date,
+  mainEntityOfPage: `${site.url}/${post.slug}/`,
+  image: post.image ? `${site.url}${post.image.src}` : undefined,
+  author: { '@type': 'Organization', name: site.name, url: `${site.url}/about/meet-our-team/` },
+  publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${site.url}/assets/stratman-logo.webp` } },
+};
+---
+<Base title={`${post.title} | Stratman Family Dentistry`} description={post.excerpt} path={`/${post.slug}/`} image={post.image?.src} article={{ published: post.date ?? undefined }} schema={[articleSchema]}>
+  <PageHero title={post.title} crumbs={[{ title: 'Blog', path: '/blog/' }, ...(category ? [{ title: category.title, path: `/category/${category.slug}/` }] : [])]} meta={formatDate(post.date)} />
+  <div class="page-section wrap">
+    <div class="article">
+      <article>
+        {post.image && <figure class="article-hero-img"><img src={post.image.src} alt="" width={post.image.width} height={post.image.height} fetchpriority="high" /></figure>}
+        <div class="prose" set:html={renderTokens(post.html)} />
+        <div class="author-box">
+          <img src="/assets/stratman-logo.webp" alt="" width="470" height="221" style="border-radius:0;object-fit:contain;width:96px;height:auto" loading="lazy" />
+          <p><strong>Stratman Family Dentistry</strong>Family dental care and dental implants in Tucson, with offices on Oracle and Wilmot. <a href="/about/meet-our-team/">Meet our team</a>.</p>
+        </div>
+      </article>
+      <aside class="article-aside" aria-label="Contact our offices">
+        <h2>Talk With Our Team</h2>
+        <p>Questions about your care? Call the office closest to you.</p>
+        {offices.map(o => <a class="office-line" href={`tel:${o.tel}`} aria-label={`Call ${o.name} at ${o.phone}`}>{o.name} · {o.area}<strong>{o.phone}</strong></a>)}
+        <a class="office-line" href="/contact/">Contact And Directions</a>
+      </aside>
+    </div>
+  </div>
+  <section class="page-section wrap" aria-labelledby="more-title">
+    <div class="section-head" data-fade-in><h2 id="more-title">Keep Reading</h2></div>
+    <ul class="post-list">{more.map(p => <PostCard post={p} level="h3" />)}</ul>
+  </section>
+  <CtaPanel />
+</Base>

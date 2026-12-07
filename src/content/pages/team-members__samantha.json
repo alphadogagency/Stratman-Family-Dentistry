@@ -1,0 +1,19 @@
+{
+ "name": "team-members__samantha",
+ "slug": "samantha",
+ "path": "/team-members/samantha/",
+ "h1": "Samantha",
+ "role": "Dental Assistant",
+ "metaTitle": "Samantha - Stratman Family Dentistry",
+ "metaDescription": "Samantha was born and raised in Long Island, NY, and later moved to Tucson, AZ. She graduated from a technical Dental Assistant program in 2016 and has been",
+ "image": {
+  "src": "/wp-content/uploads/2025/05/samantha.webp",
+  "alt": "Samantha"
+ },
+ "html": "<h2>Bio</h2>\n<p>Samantha was born and raised in Long Island, NY, and later moved to Tucson, AZ. She graduated from a technical Dental Assistant program in 2016 and has been assisting ever since. She aspires to be a hygienist, but until then she spends her spare time traveling the country attending music festivals, or relaxing and watching movies with her cat Max.</p>",
+ "faqs": [],
+ "images": [
+  "/wp-content/uploads/2025/05/samantha.webp"
+ ],
+ "origin": "internet-archive"
+}

@@ -1,0 +1,10 @@
+# Old promotional pages are not carried over (no specials on the new site).
+/specials /contact/ 301
+/specials/ /contact/ 301
+/special/* /contact/ 301
+# WordPress leftovers
+/assoc-logo/* / 301
+/feed /blog/ 301
+/feed/ /blog/ 301
+/wp-admin/* / 301
+/wp-login.php / 301
