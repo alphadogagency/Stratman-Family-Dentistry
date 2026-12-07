@@ -2,7 +2,7 @@
 import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const site = 'https://mydentisttucson.com';
+const site = 'https://www.mydentisttucson.com';
 const dist = new URL('../dist/', import.meta.url).pathname;
 const routes = [];
 const walk = (dir, route) => {

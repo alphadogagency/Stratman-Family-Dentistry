@@ -4,7 +4,7 @@
 
 export const site = {
   name: 'Stratman Family Dentistry',
-  url: 'https://mydentisttucson.com',
+  url: 'https://www.mydentisttucson.com',
   email: 'office@mydentisttucson.com',
   payUrl: 'https://www.patientsreach.com/payment/portal/stratmanfamilydentistry/sign_in/',
   // Jotform (HIPAA) contact form. Notifications are set in Jotform, not here.
