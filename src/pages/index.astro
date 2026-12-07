@@ -10,6 +10,12 @@ const care = [
   { title: 'Care For Children', text: 'Bring your family’s questions. We offer children’s dental cleanings and exams in a welcoming environment.', link: 'Children’s dental cleanings', path: '/services/tucson-children-dental-cleanings/' },
   { title: 'More Dental Care', text: 'Ask our team about cosmetic dentistry, dentures, and other services. If you have an urgent dental concern, call your office to discuss emergency dental care.', link: 'Cosmetic dentistry', path: '/services/tucson-cosmetic-dentistry/' },
 ];
+// Figures shown on the current site's homepage (read December 7, 2026).
+const stats = [
+  { value: '20+', label: 'Years Experience' },
+  { value: '14', label: 'Team Members' },
+  { value: '550+', label: 'Google Reviews' },
+];
 ---
 <Base title="Family Dentist In Tucson | Stratman Family Dentistry" description="Family dental care and dental implants at Stratman Family Dentistry in Tucson. Find our Oracle and Wilmot offices and call to plan your visit." path="/" preloadImage="/assets/tucson-saguaro-mountains.webp" home>
   <section class="hero wrap" aria-labelledby="welcome-title">
@@ -44,6 +50,17 @@ const care = [
   <section id="practice" class="practice-section section wrap" aria-labelledby="practice-title">
     <figure class="practice-photo" data-fade-in="left"><div class="practice-image"><div class="photo-frame"><img src="/assets/oracle-reception.webp" alt="The sunlit waiting room at Stratman’s Oracle office" width="1199" height="797" loading="lazy" decoding="async" /></div></div><figcaption>Our Oracle Office</figcaption></figure>
     <div class="practice-copy" data-fade-in="right"><h2 id="practice-title">Come In.<br />Feel At Ease.</h2><p>Comfort matters. Our approach is personal, with room for your questions and a conversation about the care that’s right for you.</p><p>Whether you’re returning for a checkup or looking for a new dental home, we welcome you to Stratman Family Dentistry.</p><a href="/about/" class="text-link">Get To Know Our Practice <Arrow /></a></div>
+  </section>
+
+  <section class="video-section wrap" aria-labelledby="video-title">
+    <div class="section-head" data-fade-in><h2 id="video-title">Your Smile Starts Here</h2></div>
+    <div class="video-frame" data-fade-in><video controls preload="none" playsinline poster="/assets/practice-video-poster.jpg" width="1280" height="720" aria-label="A video introduction to Stratman Family Dentistry with Dr. Stratman, our team and patients"><source src="/wp-content/uploads/2025/07/000004.mp4" type="video/mp4" /></video></div>
+  </section>
+
+  <section class="stats-band wrap" aria-label="Our practice in numbers">
+    <dl class="stats" data-fade-in>
+      {stats.map(s => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+    </dl>
   </section>
 
   <section id="visit" class="visit-section" aria-labelledby="visit-title">

@@ -7,6 +7,8 @@ export const site = {
   url: 'https://mydentisttucson.com',
   email: 'office@mydentisttucson.com',
   payUrl: 'https://www.patientsreach.com/payment/portal/stratmanfamilydentistry/sign_in/',
+  // Jotform (HIPAA) contact form. Notifications are set in Jotform, not here.
+  contactForm: 'https://hipaa.jotform.com/263405356850054',
   formsPdf: '/wp-content/uploads/2025/05/np-forms.pdf',
   facebook: 'https://www.facebook.com/pg/stratmanfamilydentistry/',
 };

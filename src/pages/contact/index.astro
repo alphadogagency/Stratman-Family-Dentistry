@@ -15,12 +15,18 @@ const faqs = [
 ];
 ---
 <Base title="Contact Our Tucson Dental Offices | Stratman Family Dentistry" description="Contact Stratman Family Dentistry in Tucson. Call our Oracle or Wilmot office, get directions and find office hours." path="/contact/">
-  <PageHero title="Contact Us" crumbs={[{ title: 'Contact' }]} lede="We’re dedicated to your oral health and can’t wait to assist you with any questions, concerns, or appointment requests you may have. Call the office closest to you, or email our team." >
+  <PageHero title="Contact Us" crumbs={[{ title: 'Contact' }]} lede="We’re dedicated to your oral health and can’t wait to assist you with any questions, concerns, or appointment requests you may have. Call the office closest to you, email our team, or send us a message below." >
     <a class="text-link" href={`mailto:${site.email}`}>{site.email}</a>
   </PageHero>
   <section id="offices" class="page-section wrap" aria-labelledby="offices-title" style="scroll-margin-top:calc(var(--header-height) + 16px)">
     <div class="section-head"><p class="section-eyebrow">Locations</p><h2 id="offices-title">We Can’t Wait To Hear From You</h2></div>
     <OfficeCards />
+  </section>
+  <section id="message" class="page-section wrap" aria-labelledby="message-title" style="scroll-margin-top:calc(var(--header-height) + 16px)">
+    <div class="section-head"><h2 id="message-title">Send Us A Message</h2></div>
+    <div class="form-frame"><iframe id="JotFormIFrame-263405356850054" title="Contact Stratman Family Dentistry form" src={site.contactForm} loading="lazy" allow="geolocation; microphone; camera" scrolling="no"></iframe></div>
+    <script is:inline src="https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js"></script>
+    <script is:inline>window.jotformEmbedHandler && window.jotformEmbedHandler("iframe[id='JotFormIFrame-263405356850054']", "https://hipaa.jotform.com/");</script>
   </section>
   <section class="page-section wrap" aria-label="Office maps">
     <div class="office-grid">
