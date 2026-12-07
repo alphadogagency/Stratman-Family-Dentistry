@@ -1,11 +1,14 @@
 ---
 import ContentPage from '../../components/ContentPage.astro';
 import Arrow from '../../components/Arrow.astro';
+import { existsSync } from 'node:fs';
 import { site } from '../../data/site';
+// The download appears only once the PDF file is actually in the site.
+const hasPdf = existsSync(`public${site.formsPdf}`);
 ---
-<ContentPage name="patient-forms" description="Download new patient forms for Stratman Family Dentistry in Tucson and learn what to bring to your first dental visit.">
-  <div class="download">
+<ContentPage name="patient-forms" description="New patient forms for Stratman Family Dentistry in Tucson and learn what to bring to your first dental visit.">
+  {hasPdf && <div class="download">
     <div><h2>New Patient Forms</h2><p>PDF · one packet for both our Oracle and Wilmot offices</p></div>
     <a class="button" href={site.formsPdf} target="_blank" rel="noopener">Download Forms <Arrow /></a>
-  </div>
+  </div>}
 </ContentPage>

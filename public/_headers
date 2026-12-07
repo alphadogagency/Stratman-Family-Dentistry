@@ -1,2 +1,5 @@
-/*
+# The review address stays out of search engines; the real domain is indexable.
+https://stratman-family-dentistry.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+https://:branch.stratman-family-dentistry.pages.dev/*
   X-Robots-Tag: noindex, nofollow
