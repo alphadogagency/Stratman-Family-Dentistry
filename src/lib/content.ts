@@ -21,9 +21,13 @@ export const renderTokens = (html: string) =>
     // The source mixes two addresses; the practice's contact address is the one in site data.
     .replace(/info@mydentisttucson\.com/g, site.email);
 
+// Visible headings use Title Case: the first letter of every word is capitalised.
+export const titleCase = (text: string) =>
+  text.replace(/(^|[\s\-–—(“"/])([a-z])/g, (_, lead, ch) => lead + ch.toUpperCase());
+
 const modules = import.meta.glob<{ default: Post }>('../content/posts/*.json', { eager: true });
 export const posts: Post[] = Object.values(modules)
-  .map(m => m.default)
+  .map(m => ({ ...m.default, title: titleCase(m.default.title) }))
   .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.title.localeCompare(b.title));
 
 export const categories = (() => {
@@ -38,8 +42,6 @@ export const categories = (() => {
 export const formatDate = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Phoenix' }) : '';
 
-export const titleCase = (text: string) =>
-  text.replace(/(^|[\s\-–—(“"/])([a-z])/g, (_, lead, ch) => lead + ch.toUpperCase());
 
 export type Page = {
   name: string;

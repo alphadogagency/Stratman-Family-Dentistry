@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import PostCard from '../components/PostCard.astro';
 import CtaPanel from '../components/CtaPanel.astro';
-import { posts, renderTokens, formatDate } from '../lib/content';
+import { posts, renderBody, formatDate } from '../lib/content';
 import { offices, site } from '../data/site';
 
 export function getStaticPaths() {
@@ -30,7 +30,7 @@ const articleSchema = {
     <div class="article">
       <article>
         {post.image && <figure class="article-hero-img"><img src={post.image.src} alt="" width={post.image.width} height={post.image.height} fetchpriority="high" /></figure>}
-        <div class="prose" set:html={renderTokens(post.html)} />
+        <div class="prose" set:html={renderBody(post.html)} />
         <div class="author-box">
           <img src="/assets/stratman-logo.webp" alt="" width="470" height="221" style="border-radius:0;object-fit:contain;width:96px;height:auto" loading="lazy" />
           <p><strong>Stratman Family Dentistry</strong>Family dental care and dental implants in Tucson, with offices on Oracle and Wilmot. <a href="/about/meet-our-team/">Meet our team</a>.</p>
