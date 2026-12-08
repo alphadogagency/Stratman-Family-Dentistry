@@ -262,7 +262,19 @@
 @media(max-width:700px){.stats-band{padding-bottom:64px}.stats{grid-template-columns:1fr}.stats div{padding:24px 4px;flex-direction:row-reverse;justify-content:space-between;align-items:baseline}.stats div+div{border-left:0;border-top:1px solid var(--line)}.stats dd{font-size:40px}}
 
 /* Embedded contact form */
-.form-frame{max-width:760px;background:var(--white);border:1px solid var(--line);border-radius:var(--panel-radius);overflow:hidden}
+.form-frame{background:var(--white);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.message-section{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.message-copy{position:sticky;top:calc(var(--header-height) + 32px)}
+.message-copy h2{margin-bottom:20px}
+.message-copy p{font-size:17px;max-width:38ch}
+.message-copy .message-call{margin-top:28px;font-weight:700}
+.message-phones{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line);max-width:420px}
+.message-phones li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:14px;border-bottom:1px solid var(--line)}
+.message-phones span{font-size:14px;font-weight:700}
+.message-phones a{font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.message-phones a:hover{color:var(--crimson)}
+.message-copy .message-note{margin-top:20px;font-size:15px;color:var(--muted)}
+@media(max-width:900px){.message-section{grid-template-columns:1fr;gap:32px}.message-copy{position:static}.message-phones{max-width:none}}
 .form-frame iframe{display:block;width:100%;min-height:720px;border:0}
 
 /* Homepage practice video */

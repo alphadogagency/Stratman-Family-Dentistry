@@ -22,8 +22,16 @@ const faqs = [
     <div class="section-head"><p class="section-eyebrow">Locations</p><h2 id="offices-title">We Can’t Wait To Hear From You</h2></div>
     <OfficeCards />
   </section>
-  <section id="message" class="page-section wrap" aria-labelledby="message-title" style="scroll-margin-top:calc(var(--header-height) + 16px)">
-    <div class="section-head"><h2 id="message-title">Send Us A Message</h2></div>
+  <section id="message" class="page-section tinted wrap message-section" aria-labelledby="message-title" style="scroll-margin-top:calc(var(--header-height) + 16px)">
+    <div class="message-copy">
+      <h2 id="message-title">Send Us A Message</h2>
+      <p>Share your question, concern or appointment request, then choose your preferred office.</p>
+      <p class="message-call">Prefer to talk? Call the office closest to you.</p>
+      <ul class="message-phones">
+        {offices.map(o => <li><span>{o.name}</span><a href={`tel:${o.tel}`} aria-label={`Call ${o.name} at ${o.phone}`}>{o.phone}</a></li>)}
+      </ul>
+      <p class="message-note">For a dental emergency, please call your office directly.</p>
+    </div>
     <div class="form-frame"><iframe id="JotFormIFrame-263405356850054" title="Contact Stratman Family Dentistry form" src={site.contactForm} loading="lazy" allow="geolocation; microphone; camera" scrolling="no"></iframe></div>
     <script is:inline src="https://cdn.jotfor.ms/s/umd/latest/for-form-embed-handler.js"></script>
     <script is:inline>window.jotformEmbedHandler && window.jotformEmbedHandler("iframe[id='JotFormIFrame-263405356850054']", "https://hipaa.jotform.com/");</script>
