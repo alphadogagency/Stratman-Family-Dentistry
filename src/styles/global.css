@@ -144,6 +144,10 @@ address{font-style:normal;font-size:17px;line-height:1.65}
   .office-detail{padding:30px}.office-actions{gap:16px}.office-actions .button{gap:16px}
   .footer-inner{gap:36px}
 }
+@media(min-width:901px) and (max-width:1000px){
+  .brand{flex-basis:150px}.brand img{width:150px}.header-inner{gap:14px}
+  .desktop-nav{gap:10px;white-space:nowrap}.header-action{padding-inline:14px}
+}
 @media(max-width:900px){
   .desktop-nav{display:none}.header-action{margin-left:auto}
   .mobile-menu{display:block;position:relative}.mobile-menu summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;min-height:48px;font-size:14px;font-weight:700}

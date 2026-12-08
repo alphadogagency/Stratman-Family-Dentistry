@@ -165,4 +165,5 @@ export const nav = [
       { title: 'Pay Now', path: site.payUrl, external: true },
     ],
   },
+  { title: 'Contact', path: '/contact/' },
 ] as const;

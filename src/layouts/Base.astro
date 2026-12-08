@@ -89,7 +89,6 @@ const dentistSchema = offices.map(o => ({
                     ? <div class="mobile-links"><a href="/services/">All Dental Services</a>{serviceGroups.map(group => <><a class="mobile-links-title" href={group.path}>{group.title}</a>{group.items.map(link => <a href={link.path}>{link.title}</a>)}</>)}</div>
                     : <div class="mobile-links">{item.links.map(link => <a href={link.path} {...('external' in link ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{link.title}</a>)}</div>}
                 </details>)}
-            <a href="/contact/">Contact</a>
             <a class="mobile-menu-action" href={visitHref}>Plan Your Visit</a>
           </nav>
         </details>
