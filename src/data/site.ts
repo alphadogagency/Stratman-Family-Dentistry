@@ -50,9 +50,10 @@ export const offices: Office[] = [
     map: 'https://maps.app.goo.gl/PE8eFegqS3zSMwiK7',
     embed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3372.1665117957114!2d-110.98178592449369!3d32.307379973863476!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86d673a62b62e393%3A0xfbba5e95a15bcbbe!2sStratman%20Family%20Dentistry%20-%20Dental%20Clinic%20in%20Tucson!5e0!3m2!1sen!2sus',
     geo: { lat: 32.30738, lng: -110.981786 },
-    // Jennifer's hours per Kyle's December 3 reference. Thursday/Friday not confirmed.
+    // Oracle hours per Ashley Hubers, December 9.
     hours: [
-      { days: 'Monday – Wednesday', time: '8:00 AM – 4:00 PM', schema: ['Monday', 'Tuesday', 'Wednesday'], opens: '08:00', closes: '16:00' },
+      { days: 'Monday – Thursday', time: '7:00 AM – 4:00 PM', schema: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '07:00', closes: '16:00' },
+      { days: 'Friday', time: '8:00 AM – 12:00 PM', schema: ['Friday'], opens: '08:00', closes: '12:00' },
     ],
   },
   {
