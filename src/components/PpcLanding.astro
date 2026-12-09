@@ -1,0 +1,203 @@
+---
+import Landing from '../layouts/Landing.astro';
+import { site } from '../data/site';
+import { type Landing as Data, headlines, values, family, doctors, steps, services, faqs } from '../data/landing';
+
+interface Props { data: Data }
+const { data } = Astro.props;
+const o = data.office;
+const path = `/${data.slug}`;
+const callLabel = `Call Stratman Family Dentistry ${o.area} at ${o.phone}`;
+const hoursLine = o.hours.map(h => `${h.days} ${h.time}`).join(' · ');
+const items = faqs(data);
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Dentist', name: o.fullName, url: `${site.url}${o.path}`,
+    logo: `${site.url}/assets/stratman-logo.webp`, image: `${site.url}${data.heroImage.src}`, telephone: o.tel, email: site.email,
+    address: { '@type': 'PostalAddress', streetAddress: o.address, addressLocality: o.city, addressRegion: o.region, postalCode: o.postalCode, addressCountry: 'US' },
+    geo: { '@type': 'GeoCoordinates', latitude: o.geo.lat, longitude: o.geo.lng },
+    openingHoursSpecification: o.hours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schema, opens: h.opens, closes: h.closes })),
+    areaServed: { '@type': 'City', name: 'Tucson, AZ' }, hasMap: o.map, sameAs: [site.facebook],
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const Phone = 'svg';
+---
+<Landing title="Dentist In Tucson, AZ | Accepting New Patients | Stratman Family Dentistry" description={data.metaDescription} path={path} office={o} officeKey={data.officeKey} preloadImage={data.heroImage.src} schema={schema}>
+  <section class="hero wrap lp-hero" aria-labelledby="lp-title" data-cta="hero">
+    <div class="hero-copy">
+      <p class="section-eyebrow">Stratman Family Dentistry · {o.area}</p>
+      <h1 id="lp-title"><span id="lp-h1-main">Trusted Family Dentist In Tucson, AZ</span><span id="lp-h1-accent" class="hero-emphasis">Now Accepting New Patients</span></h1>
+      <script is:inline define:vars={{ headlines }}>
+        var kw = new URLSearchParams(location.search).get('kw');
+        if (kw && Object.prototype.hasOwnProperty.call(headlines, kw)) {
+          document.getElementById('lp-h1-main').textContent = headlines[kw][0];
+          document.getElementById('lp-h1-accent').textContent = headlines[kw][1];
+        }
+      </script>
+      <p>{data.subhead}</p>
+      <div class="hero-actions">
+        <a class="button lp-call lp-call-large js-phone" href={`tel:${o.tel}`} aria-label={callLabel}><Phone class="lp-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></Phone>Call {o.phone}</a>
+      </div>
+      <p class="lp-micro">Call now to book your dental appointment. New patients welcome.</p>
+      <ul class="lp-trust">
+        <li>550+ Google Reviews</li>
+        <li>Most Insurance Accepted</li>
+        <li>Kids, Adults And Seniors</li>
+        <li>20+ Years In Tucson</li>
+      </ul>
+    </div>
+    <div class="hero-media">
+      <figure class="hero-photo"><img src={data.heroImage.src} srcset={data.heroImage.small ? `${data.heroImage.small} 800w, ${data.heroImage.src} ${data.heroImage.width}w` : undefined} sizes={data.heroImage.small ? '(max-width:700px) 100vw, 50vw' : undefined} alt={data.heroImage.alt} width={data.heroImage.width} height={data.heroImage.height} fetchpriority="high" /></figure>
+    </div>
+  </section>
+
+  <section class="page-section tinted wrap lp-values" aria-labelledby="lp-values-title" data-cta="why_us">
+    <h2 id="lp-values-title" class="lp-small-title">Why Tucson Families Choose Us</h2>
+    <ol class="lp-value-list">
+      {values.map(v => <li><h3>{v.title}</h3><p>{v.text}</p></li>)}
+    </ol>
+    <a class="text-link lp-text-call js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>Call {o.phone}</a>
+  </section>
+
+  <section class="page-section wrap" aria-labelledby="lp-reviews-title" data-cta="reviews">
+    <div class="section-head lp-head">
+      <p class="section-eyebrow">Google Reviews</p>
+      <h2 id="lp-reviews-title">What Our Tucson Patients Say About Their Dentist</h2>
+      <p>Reviewed by 550+ patients on Google.</p>
+    </div>
+    <ul class="lp-reviews" tabindex="0" aria-label="Patient reviews">
+      {data.reviews.map((r, i) => <li class="lp-review">
+        <p class="lp-stars" aria-label="5 out of 5 stars">★★★★★</p>
+        <blockquote id={`lp-review-${i}`} class="lp-review-text">{r.text}</blockquote>
+        <button type="button" class="lp-more" aria-expanded="false" aria-controls={`lp-review-${i}`}>Read More</button>
+        <p class="lp-review-name">{r.name}<span>{r.guide ? 'Local Guide · ' : ''}Google Review</span></p>
+      </li>)}
+    </ul>
+    <div class="lp-actions">
+      <a class="button lp-call js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>Join Our Happy Patients: Call {o.phone}</a>
+      <a class="text-link" href={data.reviewsUrl} target="_blank" rel="noopener noreferrer">Read All 550+ Reviews On Google<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+  </section>
+
+  <section class="page-section wrap" aria-labelledby="lp-services-title" data-cta="services">
+    <div class="lp-two">
+      <div class="lp-sticky">
+        <p class="section-eyebrow">Our Services</p>
+        <h2 id="lp-services-title">Complete General Dentistry For The Whole Family</h2>
+        <p>From your child’s first checkup to your own routine dental cleaning, our general dentists in Tucson handle it all under one roof, so your whole family can see one trusted dental office.</p>
+        <a class="button lp-call js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>Call To Schedule Your Cleaning</a>
+        <p class="lp-number">{o.phone}</p>
+      </div>
+      <div>
+        <ul class="lp-services">
+          {services(data).map(s => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+        </ul>
+        <p class="lp-also">{data.alsoOffering}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section wrap" aria-labelledby="lp-family-title" data-cta="family">
+    <div class="split">
+      <div class="split-media"><div class="photo-frame"><img src="/assets/landing/older-couple.webp" srcset="/assets/landing/older-couple-800.webp 800w, /assets/landing/older-couple.webp 1200w" sizes="(max-width:900px) 100vw, 46vw" alt="Smiling couple, patients of a Tucson family dentist" width="1200" height="800" loading="lazy" decoding="async" /></div></div>
+      <div class="split-copy">
+        <p class="section-eyebrow">A Dentist For Kids And Adults</p>
+        <h2 id="lp-family-title">A Family Dentist Near You For Kids, Parents And Grandparents</h2>
+        <p>{family.body}</p>
+        <ul class="lp-checks">{family.bullets.map(b => <li>{b}</li>)}</ul>
+        <figure class="lp-quote"><blockquote>“{data.familyQuote.text}”</blockquote><figcaption>{data.familyQuote.name}, Google Review</figcaption></figure>
+        <a class="button lp-call js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>Book Your Family’s Appointment</a>
+        <p class="lp-number">{o.phone}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-panel wrap lp-soon" aria-labelledby="lp-soon-title" data-cta="seen_soon">
+    <div class="lp-soon-inner">
+      <h2 id="lp-soon-title">Need A Dentist Today?</h2>
+      <div>
+        <p>{data.soonBody}</p>
+        <a class="button button-light lp-call js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>Call Now: {o.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section wrap" aria-labelledby="lp-doctors-title" data-cta="doctors">
+    <div class="section-head lp-head">
+      <p class="section-eyebrow">Meet Our Doctors</p>
+      <h2 id="lp-doctors-title">Experienced General Dentists In Tucson You Can Trust</h2>
+    </div>
+    <ul class="lp-doctors">
+      {doctors.map(d => <li><div class="photo-frame"><img src={d.image} alt={`${d.name}, dentist in Tucson, AZ`} width="720" height="900" loading="lazy" decoding="async" /></div><div><h3>{d.name}</h3><p>{d.text}</p></div></li>)}
+    </ul>
+    <dl class="stats lp-stats">
+      <div><dt>Years Serving Tucson</dt><dd>20+</dd></div>
+      <div><dt>Team Members</dt><dd>13</dd></div>
+      <div><dt>Google Reviews</dt><dd>550+</dd></div>
+    </dl>
+    <div class="lp-actions"><a class="button lp-call js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>Call {o.phone}</a></div>
+  </section>
+
+  <section class="page-section wrap" aria-labelledby="lp-visit-title" data-cta="first_visit">
+    <div class="split reverse">
+      <div class="split-media"><div class="photo-frame"><img src="/assets/landing/patient-checking-in.webp" alt="Patient checking in at the front desk" width="768" height="602" loading="lazy" decoding="async" /></div></div>
+      <div class="split-copy">
+        <p class="section-eyebrow">New Patients</p>
+        <h2 id="lp-visit-title">What To Expect At Your First Dental Appointment</h2>
+        <ol class="lp-steps">{steps.map(s => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+        {data.visitQuote && <figure class="lp-quote"><blockquote>“{data.visitQuote.text}”</blockquote><figcaption>{data.visitQuote.name}, Google Review</figcaption></figure>}
+        <a class="button lp-call js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>Call To Book: {o.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section tinted wrap lp-insurance" aria-labelledby="lp-insurance-title" data-cta="insurance">
+    <h2 id="lp-insurance-title">Insurance And Easy Payment Options</h2>
+    <div>
+      <p>We accept most dental insurance plans and offer flexible financing through CareCredit and Sunbit. Please note: we do not accept Medicaid, Medicare or HMO plans. Not sure about your plan? Give us a call and we’ll check for you.</p>
+      <a class="button lp-call js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>Call To Check Your Insurance</a>
+      <p class="lp-number">{o.phone}</p>
+    </div>
+  </section>
+
+  <section class="page-section wrap" aria-labelledby="lp-location-title" data-cta="location">
+    <div class="section-head lp-head">
+      <p class="section-eyebrow">Our {o.area} Office</p>
+      <h2 id="lp-location-title">{data.locationTitle}</h2>
+    </div>
+    <div class="location-facts">
+      <div class="office-detail">
+        <address>{o.address}<br />{o.city}, {o.region} {o.postalCode}</address>
+        <p class="lp-nearby">{data.nearby}</p>
+        <a class="office-phone js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>{o.phone}</a>
+        <dl class="office-hours">{o.hours.map(h => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}</dl>
+        <div class="office-actions"><a class="button lp-call js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>Call {o.phone}</a><a class="text-link" href={o.map} target="_blank" rel="noopener noreferrer">Get Directions<span class="sr-only"> on Google Maps (opens in a new tab)</span></a></div>
+      </div>
+      <div>
+        <div class="map-frame"><iframe src={o.embed} title={`Map of our ${o.area} office, ${o.address}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        <p class="lp-also">{data.neighborhoods}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section wrap" aria-labelledby="lp-faq-title" data-cta="faq">
+    <div class="lp-two">
+      <div class="lp-sticky">
+        <h2 id="lp-faq-title">Frequently Asked Questions</h2>
+        <p>Have a different question? Our front desk is happy to help.</p>
+        <a class="button lp-call js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>Call {o.phone}</a>
+      </div>
+      <div class="faq-list">
+        {items.map(item => <details><summary><h3>{item.q}</h3><span class="plus" aria-hidden="true"></span></summary><div class="faq-answer"><div class="prose"><p>{item.a}</p></div></div></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-panel wrap lp-final" aria-labelledby="lp-final-title" data-cta="final">
+    <h2 id="lp-final-title">Ready For A Healthier Smile? Call Your Tucson Family Dentist Today.</h2>
+    <p>New patients welcome · Most insurance accepted</p>
+    <a class="lp-final-number js-phone" href={`tel:${o.tel}`} aria-label={callLabel}>{o.phone}</a>
+    <p class="lp-final-hours">{hoursLine}</p>
+  </section>
+</Landing>

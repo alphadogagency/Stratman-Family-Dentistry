@@ -1,0 +1,147 @@
+/* Google Ads landing pages. Tucson Courtyard tokens; every action is a call. */
+.landing .header-inner{gap:24px}
+.lp-header-note{margin-left:auto;font-size:14px;font-weight:700;color:var(--muted);max-width:none}
+.lp-call{gap:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lp-phone{width:19px;height:19px;flex-shrink:0}
+.lp-call-short{display:none}
+.lp-call-large{min-height:62px;padding:18px 32px;font-size:17px}
+
+.lp-hero{padding-block:40px 56px}
+.lp-hero h1{font-size:clamp(40px,4.3vw,66px)}
+.lp-hero .hero-copy p{max-width:46ch}
+.lp-hero .section-eyebrow{color:var(--crimson);font-size:14px;margin-bottom:16px}
+.lp-hero .hero-copy .lp-micro{font-size:14px;margin-top:14px}
+.lp-trust{list-style:none;margin:30px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:15px;font-weight:700;max-width:520px}
+.lp-trust li{display:flex;align-items:center;gap:12px}
+.lp-trust li:before,.lp-checks li:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--crimson);flex-shrink:0}
+.lp-hero .hero-photo{height:auto;aspect-ratio:1.28}
+
+.lp-small-title{font-size:14px;font-weight:700;letter-spacing:0;color:var(--crimson);margin-bottom:28px}
+.lp-value-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.lp-value-list li{padding:4px 36px 4px 0}
+.lp-value-list li+li{border-left:1px solid var(--line);padding-left:36px}
+.lp-value-list h3{font-size:24px;line-height:1.25;margin-bottom:12px}
+.lp-value-list p{font-size:16px;color:var(--muted)}
+.lp-text-call{margin-top:26px;color:var(--crimson);font-size:16px;font-variant-numeric:tabular-nums}
+
+.lp-head h2{max-width:24ch}
+.lp-head>p:last-child{color:var(--muted);margin-top:14px}
+.lp-reviews{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.lp-reviews:has(> :nth-child(5)){grid-template-columns:repeat(6,1fr)}
+.lp-reviews:has(> :nth-child(5))>li{grid-column:span 2}
+.lp-reviews:has(> :nth-child(5))>li:nth-child(n+4){grid-column:span 3}
+.lp-review{background:var(--sand);border-radius:var(--panel-radius);padding:30px 32px;display:flex;flex-direction:column;align-items:flex-start}
+.lp-stars{color:var(--crimson);letter-spacing:.2em;font-size:15px;margin-bottom:14px}
+.lp-review-text{margin:0;font-size:17px;line-height:1.65;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
+.lp-review-text.is-open{display:block;overflow:visible}
+.lp-more{background:none;border:0;padding:10px 0;margin-top:2px;min-height:44px;font-size:14px;font-weight:700;color:var(--crimson);cursor:pointer}
+.lp-more:hover{text-decoration:underline}
+.lp-more:focus-visible{outline:3px solid var(--crimson);outline-offset:4px}
+.lp-review-name{margin-top:auto;padding-top:18px;font-weight:700;font-size:16px}
+.lp-review-name span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.lp-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px 32px;margin-top:32px}
+
+.lp-two{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%;align-items:start}
+.lp-sticky{position:sticky;top:calc(var(--header-height) + 32px)}
+.lp-sticky h2{margin-bottom:22px}
+.lp-sticky p{color:var(--muted);max-width:44ch}
+.lp-sticky .button{margin-top:28px}
+.lp-number{font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:14px;color:var(--ink)}
+.lp-sticky .lp-number,.split-copy .lp-number,.lp-insurance .lp-number{color:var(--ink)}
+.lp-services{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lp-services li{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.lp-services h3{font-size:21px;line-height:1.3}
+.lp-services p{font-size:16px;color:var(--muted)}
+.lp-also{font-size:15px;color:var(--muted);margin-top:22px}
+
+.split-copy>p{color:var(--muted)}
+.split-copy .section-eyebrow{color:var(--crimson)}
+.lp-checks{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px;font-weight:700;font-size:16px}
+.lp-checks li{display:flex;align-items:baseline;gap:14px}
+.lp-checks li:before{translate:0 -2px}
+.lp-quote{margin-top:28px;padding-left:22px;border-left:2px solid var(--crimson)}
+.lp-quote blockquote{margin:0;font-size:19px;line-height:1.5}
+.lp-quote figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+
+.cta-panel.lp-soon{margin-block:24px 72px}
+.lp-soon-inner{display:grid;grid-template-columns:1fr 1.1fr;gap:7%;align-items:center;padding:56px 64px}
+.lp-soon h2{font-size:clamp(34px,3.6vw,52px)}
+.lp-soon p{color:var(--blue-light);max-width:46ch}
+
+.lp-doctors{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.lp-doctors li{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
+.lp-doctors .photo-frame{border-radius:24px 56px 24px 24px;overflow:hidden;background:var(--sand);aspect-ratio:.82}
+.lp-doctors img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.lp-doctors h3{margin-bottom:12px}
+.lp-doctors p{font-size:16px;color:var(--muted)}
+
+.lp-steps{list-style:none;margin:0;padding:0;counter-reset:step;border-top:1px solid var(--line)}
+.lp-steps li{counter-increment:step;display:grid;grid-template-columns:44px 1fr;column-gap:8px;padding:20px 0;border-bottom:1px solid var(--line)}
+.lp-steps li:before{content:counter(step);grid-row:span 2;font-size:26px;font-weight:500;color:var(--crimson);line-height:1.2}
+.lp-steps h3{font-size:21px;margin-bottom:4px}
+.lp-steps p{font-size:16px;color:var(--muted)}
+
+.lp-insurance{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%;align-items:start}
+.lp-insurance h2{font-size:clamp(30px,3.1vw,46px)}
+.lp-insurance p{color:var(--muted)}
+.lp-insurance .button{margin-top:24px}
+.lp-nearby{font-size:15px;color:var(--muted);margin-top:10px}
+
+.cta-panel.lp-final{padding:72px clamp(24px,6vw,96px);text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:72px}
+.lp-final h2{font-size:clamp(32px,3.6vw,52px);max-width:24ch}
+.lp-final p{color:var(--blue-light);margin-top:18px}
+.lp-final-number{display:inline-flex;align-items:center;justify-content:center;min-height:76px;margin-top:30px;padding:16px 44px;background:var(--crimson);color:var(--white);border-radius:999px;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:background .18s ease}
+.lp-final-number:hover{background:var(--crimson-hover)}
+.lp-final .lp-final-hours{font-size:14px}
+
+.lp-footer-main{border-top:1px solid var(--line);display:grid;grid-template-columns:190px 1fr 1fr;gap:48px;align-items:start;padding-block:40px;font-size:15px}
+.lp-footer-main img{width:190px}
+.lp-footer-name{font-weight:700;margin-bottom:6px}
+.lp-footer-main address{font-size:15px}
+.lp-footer-main a{display:inline-flex;align-items:center;min-height:44px;font-variant-numeric:tabular-nums}
+.lp-footer-main .office-hours{margin-top:0;max-width:360px}
+.lp-callbar{justify-content:center;gap:10px}
+
+@media(max-width:1150px){
+  .lp-value-list h3{font-size:21px}.lp-value-list li{padding-right:24px}.lp-value-list li+li{padding-left:24px}
+  .lp-doctors li{grid-template-columns:150px 1fr;gap:20px}
+  .lp-soon-inner{padding:48px}
+}
+@media(max-width:900px){
+  .landing .header-action,.lp-header-call{margin-left:auto}
+  .lp-header-note{display:none}
+  .lp-hero h1{font-size:clamp(34px,4.6vw,42px)}
+  .lp-trust{grid-template-columns:1fr}
+  .lp-reviews,.lp-reviews:has(> :nth-child(5)){grid-template-columns:1fr 1fr}
+  .lp-reviews:has(> :nth-child(5))>li,.lp-reviews:has(> :nth-child(5))>li:nth-child(n+4){grid-column:auto}
+  .lp-two,.lp-insurance,.lp-soon-inner{grid-template-columns:1fr;gap:32px}
+  .lp-sticky{position:static}
+  .split{grid-template-columns:1fr;gap:32px}.split.reverse>.split-media{order:0}
+  .lp-doctors{grid-template-columns:1fr;gap:28px}
+  .lp-footer-main{grid-template-columns:1fr 1fr}.lp-footer-main img{grid-column:1/-1}
+}
+@media(max-width:700px){
+  .landing{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .landing .lp-header-call{display:inline-flex;min-height:46px;padding:11px 18px;font-size:14px}
+  .lp-call-long{display:none}.lp-call-short{display:inline}
+  .lp-hero{gap:24px;padding-block:20px 36px}
+  .lp-hero h1{font-size:clamp(30px,8.4vw,40px);margin-bottom:14px}
+  .lp-hero .section-eyebrow{font-size:12px;margin-bottom:10px}
+  .lp-hero .hero-actions{margin-top:18px}.lp-call-large{width:100%;min-height:58px;font-size:17px}
+  .lp-hero .hero-copy .lp-micro{font-size:13px;margin-top:10px}
+  .lp-trust{grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13px;margin-top:18px;padding-top:16px}.lp-trust li{gap:8px}
+  .lp-value-list{grid-template-columns:1fr}
+  .lp-value-list li,.lp-value-list li+li{padding:20px 0;border-left:0;border-top:1px solid var(--line)}
+  .lp-value-list li:first-child{border-top:0;padding-top:0}
+  .lp-reviews,.lp-reviews:has(> :nth-child(5)){display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding:0 24px 12px;scroll-padding-inline:24px}
+  .lp-review{flex:0 0 84%;scroll-snap-align:start;padding:24px}
+  .lp-reviews:focus-visible{outline:3px solid var(--crimson);outline-offset:4px}
+  .lp-actions .button,.split-copy .button,.lp-sticky .button,.lp-insurance .button,.office-actions .lp-call{width:100%;white-space:normal;text-align:center}
+  .lp-services li{grid-template-columns:1fr;gap:6px;padding:20px 0}
+  .lp-soon-inner{padding:36px 24px}.lp-soon .button{width:100%;margin-top:22px}
+  .lp-doctors li{grid-template-columns:104px 1fr;gap:18px;align-items:start}
+  .stats.lp-stats{grid-template-columns:1fr}.stats.lp-stats div{padding:22px 0;flex-direction:row;align-items:baseline;justify-content:space-between}.stats.lp-stats div+div{border-left:0;border-top:1px solid var(--line)}
+  .cta-panel.lp-final{padding:48px 24px;margin-bottom:40px}.lp-final-number{width:100%;padding-inline:16px}
+  .lp-footer-main{grid-template-columns:1fr;gap:24px;padding-block:32px}.lp-footer-main img{width:150px}
+  .lp-callbar{display:flex}
+}
