@@ -104,7 +104,6 @@ export const family = {
 
 export const doctors = [
   { name: 'Dr. Matthew Stratman', image: '/assets/landing/dr-matthew-stratman.webp', text: 'A University of Arizona graduate, Dr. Stratman knows most people don’t look forward to the dentist, so he’s built a low-pressure, judgment-free office where patients of all ages feel at home. Fun fact: he’s a huge U of A sports fan and has rescued over 190 cats.' },
-  { name: 'Dr. Saghar Kadir', image: '/assets/landing/dr-saghar-kadir.webp', text: 'A Virginia Tech graduate with a master’s in biomedical sciences, Dr. Kadir earned his dental degree at Tufts University in Boston. He is a strong advocate of our no-judgment approach and makes every patient feel comfortable.' },
 ];
 
 export const steps = [

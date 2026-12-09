@@ -11,8 +11,10 @@
 # Old short links and alternate spellings found in the current site's own pages
 /invisalign /services/tucson-invisalign/ 301
 /invisalign/ /services/tucson-invisalign/ 301
-/team-members/dr-saghar-qadir /team-members/dr-saghar-kadir/ 301
-/team-members/dr-saghar-qadir/ /team-members/dr-saghar-kadir/ 301
+/team-members/dr-saghar-qadir /about/meet-our-team/ 301
+/team-members/dr-saghar-qadir/ /about/meet-our-team/ 301
+/team-members/dr-saghar-kadir /about/meet-our-team/ 301
+/team-members/dr-saghar-kadir/ /about/meet-our-team/ 301
 /category/uncategorized/page/* /category/uncategorized/ 301
 # WordPress feeds
 /comments/feed/ /blog/ 301

@@ -125,8 +125,8 @@ const Phone = 'svg';
 
   <section class="page-section wrap" aria-labelledby="lp-doctors-title" data-cta="doctors">
     <div class="section-head lp-head">
-      <p class="section-eyebrow">Meet Our Doctors</p>
-      <h2 id="lp-doctors-title">Experienced General Dentists In Tucson You Can Trust</h2>
+      <p class="section-eyebrow">{doctors.length > 1 ? 'Meet Our Doctors' : 'Meet Your Dentist'}</p>
+      <h2 id="lp-doctors-title">{doctors.length > 1 ? 'Experienced General Dentists In Tucson You Can Trust' : 'An Experienced General Dentist In Tucson You Can Trust'}</h2>
     </div>
     <ul class="lp-doctors">
       {doctors.map(d => <li><div class="photo-frame"><img src={d.image} alt={`${d.name}, dentist in Tucson, AZ`} width="720" height="900" loading="lazy" decoding="async" /></div><div><h3>{d.name}</h3><p>{d.text}</p></div></li>)}

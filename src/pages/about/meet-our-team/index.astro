@@ -8,10 +8,10 @@ const team = pagesIn('team-members');
 const doctors = team.filter(p => /^dr\.?\s/i.test(p.h1)).sort((a, b) => (a.slug.includes('stratman') ? -1 : 1) - (b.slug.includes('stratman') ? -1 : 1));
 const staff = team.filter(p => !/^dr\.?\s/i.test(p.h1)).sort((a, b) => a.h1.localeCompare(b.h1));
 ---
-<Base title="Meet Our Dental Team In Tucson | Stratman Family Dentistry" description="Meet the caring team at Stratman Family Dentistry in Tucson, including Dr. Matthew Stratman and Dr. Saghar Kadir." path="/about/meet-our-team/">
+<Base title="Meet Our Dental Team In Tucson | Stratman Family Dentistry" description="Meet the caring team at Stratman Family Dentistry in Tucson, including Dr. Matthew Stratman." path="/about/meet-our-team/">
   <PageHero title="Meet Our Team" crumbs={[{ title: 'About', path: '/about/' }, { title: 'Meet Our Team' }]} lede="The people who welcome you, answer your questions and care for your smile." />
   <section class="page-section wrap" aria-labelledby="doctors-title" style="padding-top:8px">
-    <div class="section-head"><h2 id="doctors-title">Our Doctors</h2></div>
+    <div class="section-head"><h2 id="doctors-title">{doctors.length > 1 ? 'Our Doctors' : 'Our Doctor'}</h2></div>
     <ul class="team-grid doctors">
       {doctors.map(p => <li class="team-card"><a href={p.path}><div class="photo-frame">{p.image && <img src={p.image.src} alt={p.h1} loading="lazy" decoding="async" />}</div><h3>{p.h1}</h3><p>{titleCase(p.role || 'Dentist')}</p></a></li>)}
     </ul>
