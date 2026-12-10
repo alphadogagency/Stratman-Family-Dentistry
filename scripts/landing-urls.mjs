@@ -3,8 +3,9 @@
 // Cloudflare Pages serves dist/name.html at /name.
 import { existsSync, readdirSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const dist = new URL('../dist/', import.meta.url).pathname;
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 for (const name of readdirSync(dist)) {
   const index = join(dist, name, 'index.html');
   if (!name.startsWith('ppc-') || !existsSync(index)) continue;

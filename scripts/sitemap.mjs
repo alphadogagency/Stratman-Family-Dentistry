@@ -1,9 +1,10 @@
 // Writes dist/sitemap.xml from the pages Astro actually built.
 import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const site = 'https://www.mydentisttucson.com';
-const dist = new URL('../dist/', import.meta.url).pathname;
+const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const routes = [];
 const walk = (dir, route) => {
   for (const name of readdirSync(dir)) {
