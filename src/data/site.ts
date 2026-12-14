@@ -10,7 +10,7 @@ export const site = {
   // Jotform (HIPAA) contact form. Notifications are set in Jotform, not here.
   contactForm: 'https://hipaa.jotform.com/263405356850054',
   formsPdf: '/wp-content/uploads/2025/05/np-forms.pdf',
-  facebook: 'https://www.facebook.com/pg/stratmanfamilydentistry/',
+  facebook: 'https://www.facebook.com/stratmanfamilydentistry/',
   // Google Tag Manager container from Jordan (email, November 5, 2026). Tags are managed in GTM.
   gtmId: 'GTM-THFLHMVH',
 };
