@@ -1,0 +1,19 @@
+{
+ "name": "team-members__danielle",
+ "slug": "danielle",
+ "path": "/team-members/danielle/",
+ "h1": "Danielle",
+ "role": "Dental Hygienist",
+ "metaTitle": "Danielle - Stratman Family Dentistry",
+ "metaDescription": "Danielle, Dental Hygienist at Stratman Family Dentistry in Tucson.",
+ "image": {
+  "src": "/assets/team/danielle.webp",
+  "alt": "Danielle"
+ },
+ "html": "<h2>Bio</h2>\n<p>Bio coming soon.</p>",
+ "faqs": [],
+ "images": [
+  "/assets/team/danielle.webp"
+ ],
+ "origin": "client-email-2026-12-15"
+}

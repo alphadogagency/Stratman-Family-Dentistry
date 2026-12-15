@@ -1,0 +1,19 @@
+{
+ "name": "team-members__jodie",
+ "slug": "jodie",
+ "path": "/team-members/jodie/",
+ "h1": "Jodie",
+ "role": "Dental Hygienist",
+ "metaTitle": "Jodie - Stratman Family Dentistry",
+ "metaDescription": "Jodie, Dental Hygienist at Stratman Family Dentistry in Tucson.",
+ "image": {
+  "src": "/assets/team/jodie.webp",
+  "alt": "Jodie"
+ },
+ "html": "<h2>Bio</h2>\n<p>Bio coming soon.</p>",
+ "faqs": [],
+ "images": [
+  "/assets/team/jodie.webp"
+ ],
+ "origin": "client-email-2026-12-15"
+}
