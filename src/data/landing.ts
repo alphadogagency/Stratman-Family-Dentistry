@@ -1,6 +1,7 @@
 // Copy for the Google Ads landing pages, from Jordan's build briefs (email, November 5, 2026).
 // Left out on purpose: the $19 specials (no discounts on the new site), any star average,
-// walk-in claims, and emergency wording in the hero. Hours, phones and addresses come from site.ts.
+// walk-in claims, and emergency wording in the hero. Hours and addresses come from site.ts;
+// phones are CallRail numbers set here for these two pages only.
 import { officeById, type Office } from './site';
 
 export type Review = { name: string; guide?: boolean; text: string };
@@ -43,11 +44,11 @@ const northReviews: Review[] = [
 export const landings: Record<'north' | 'east', Landing> = {
   north: {
     slug: 'ppc-general-north-tucson',
-    office: officeById('oracle'),
+    office: { ...officeById('oracle'), phone: '(520) 518-3423', tel: '+15205183423' },
     officeKey: 'north_tucson',
     heroImage: { src: '/assets/oracle-reception.webp', small: '/assets/landing/oracle-reception-800.webp', alt: 'Waiting room at Stratman Family Dentistry’s North Tucson office on Oracle Road', width: 1199, height: 797 },
     subhead: 'Gentle cleanings and checkups for kids, adults and seniors on Oracle Road. Honest, judgment-free dentistry from a Tucson team families have trusted for 20+ years.',
-    metaDescription: 'Trusted family dentist in North Tucson on Oracle Road, accepting new patients. Dental cleanings, checkups and kids’ dentistry. Call (520) 677-2357.',
+    metaDescription: 'Trusted family dentist in North Tucson on Oracle Road, accepting new patients. Dental cleanings, checkups and kids’ dentistry. Call (520) 518-3423.',
     reviews: northReviews,
     reviewsUrl: 'https://maps.app.goo.gl/WYPqZJyiWFDteMUh8',
     familyQuote: { text: 'My whole family has. They do a good job, follow up, and are very caring.', name: 'Charles Wade' },
@@ -63,11 +64,11 @@ export const landings: Record<'north' | 'east', Landing> = {
   },
   east: {
     slug: 'ppc-general-east-tucson',
-    office: officeById('wilmot'),
+    office: { ...officeById('wilmot'), phone: '(520) 376-2106', tel: '+15203762106' },
     officeKey: 'east_tucson',
     heroImage: { src: '/assets/landing/wilmot-waiting-room.webp', alt: 'Waiting room at Stratman Family Dentistry’s East Tucson office', width: 600, height: 450 },
     subhead: 'Gentle cleanings and checkups for kids, adults and seniors. Honest, judgment-free dentistry from a Tucson team families have trusted for 20+ years.',
-    metaDescription: 'Trusted family dentist in East Tucson accepting new patients. Dental cleanings, checkups and kids’ dentistry. Call (520) 727-6766.',
+    metaDescription: 'Trusted family dentist in East Tucson accepting new patients. Dental cleanings, checkups and kids’ dentistry. Call (520) 376-2106.',
     reviews: eastReviews,
     reviewsUrl: 'https://maps.app.goo.gl/NDKtZZvBdXiL9HBa9',
     familyQuote: { text: 'My daughter who is scared of the dentist had a wonderful experience and asked when was her next appointment.', name: 'Susie Burruel' },
